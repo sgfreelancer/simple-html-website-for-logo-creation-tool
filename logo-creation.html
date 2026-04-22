@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Creator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+      text-align: center;
+    }
+    header {
+      background: #222;
+      color: #fff;
+      padding: 15px;
+    }
+    .container {
+      padding: 20px;
+    }
+    input, select {
+      padding: 10px;
+      margin: 10px;
+      width: 200px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    canvas {
+      margin-top: 20px;
+      border: 1px solid #ccc;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Simple Logo Creation Tool</h1>
+</header>
+
+<div class="container">
+  <input type="text" id="logoText" placeholder="Enter Logo Text"><br>
+  <select id="fontStyle">
+    <option value="Arial">Arial</option>
+    <option value="Courier New">Courier New</option>
+    <option value="Georgia">Georgia</option>
+    <option value="Verdana">Verdana</option>
+  </select><br>
+  <input type="color" id="textColor" value="#000000"><br>
+  <button onclick="generateLogo()">Generate Logo</button>
+
+  <br>
+  <canvas id="logoCanvas" width="400" height="200"></canvas>
+</div>
+
+<script>
+function generateLogo() {
+  const canvas = document.getElementById('logoCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const text = document.getElementById('logoText').value;
+  const font = document.getElementById('fontStyle').value;
+  const color = document.getElementById('textColor').value;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = color;
+  ctx.font = "40px " + font;
+  ctx.textAlign = "center";
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+}
+</script>
+
+</body>
+</html>
